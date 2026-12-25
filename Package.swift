@@ -10,23 +10,32 @@ let package = Package(
         .library(
             name: "Overland",
             targets: ["Overland"]
-        ),
+        )
     ],
     targets: [
         // Targets are the basic building blocks of a package, defining a module or a test suite.
         // Targets can depend on other targets in this package and products from dependencies.
         .target(
             name: "Overland",
+            dependencies: ["CLibRaw"],
             swiftSettings: [
-                .enableUpcomingFeature("ApproachableConcurrency"),
+                .enableUpcomingFeature("ApproachableConcurrency")
             ],
         ),
         .testTarget(
             name: "OverlandTests",
             dependencies: ["Overland"],
-            swiftSettings: [
-                .enableUpcomingFeature("ApproachableConcurrency"),
+            resources: [
+                .copy("Fixtures")
             ],
+            swiftSettings: [
+                .enableUpcomingFeature("ApproachableConcurrency")
+            ]
+        ),
+        .systemLibrary(
+            name: "CLibRaw",
+            pkgConfig: "libraw_r",
+            providers: [.brew(["libraw"])]
         ),
     ]
 )
