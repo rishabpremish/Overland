@@ -16,6 +16,10 @@ jobs:
 
     steps:
     - uses: actions/checkout@v4
+    - name: Install Dependencies
+      run: brew install libraw pkgconf
+    - name: Verify LibRaw
+      run: pkg-config --modversion libraw_r
     - name: Build
       run: swift build -v
     - name: Run tests
